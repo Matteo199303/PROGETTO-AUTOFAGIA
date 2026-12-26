@@ -120,13 +120,14 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # Rappresentazioni grafiche della simulazione
-col_g1, col_g2 = st.columns(2)
+col_g1, col_g2, col_g3 = st.columns(3)
 with col_g1:
-    fig1, ax1 = plt.subplots(figsize=(6, 4))
+    fig1, ax1 = plt.subplots(figsize=(5, 4))
     fig1.patch.set_facecolor('#000000')
     ax1.set_facecolor('#111111')
     ax1.plot(K_values, performance_results, color='#9b59b6', linewidth=2.5)
     ax1.axvline(x=K_ottimo, color='gold', linestyle='--')
+    ax1.scatter(K_ottimo, max_perf, color='red', s=80, zorder=5)
     ax1.tick_params(colors='white')
     ax1.set_title("Ottimizzazione Produttività", color='white')
     ax1.set_xlabel("Moltiplicatore di Carico (K)", color='white')
@@ -135,7 +136,7 @@ with col_g1:
     st.pyplot(fig1)
 
 with col_g2:
-    fig2, ax2 = plt.subplots(figsize=(6, 4))
+    fig2, ax2 = plt.subplots(figsize=(5, 4))
     fig2.patch.set_facecolor('#000000')
     ax2.set_facecolor('#111111')
     ax2.plot(t_hr, stress_opt, 'r-', label='Stress Ottimo')
@@ -146,3 +147,28 @@ with col_g2:
     ax2.legend(facecolor='#111111', edgecolor='none', labelcolor='white')
     ax2.grid(True, color='#222222')
     st.pyplot(fig2)
+
+with col_g3:
+    # Nuova analisi: Relazione Intensità Lavoro (Stress) vs Livello Autofagia
+    fig3, ax3 = plt.subplots(figsize=(5, 4))
+    fig3.patch.set_facecolor('#000000')
+    ax3.set_facecolor('#111111')
+    # Estraiamo i flussi medi di autofagia per diversi valori di K (carico di lavoro)
+    avg_autophagy_per_K = []
+    for K in K_values:
+        _, _, auto_curve, _ = simula_performance_hr(K)
+        avg_autophagy_per_K.append(np.mean(auto_curve))
+
+    ax3.plot(K_values * 8, avg_autophagy_per_K, color='#1abc9c', linewidth=2.5, label='Flusso Medio')
+    # Evidenziazione del punto ottimale
+    opt_stress_level = K_ottimo * 8
+    opt_autophagy_level = np.mean(autofagia_opt)
+    ax3.scatter(opt_stress_level, opt_autophagy_level, color='gold', s=100, zorder=5, label='Punto di K Ottimo')
+
+    ax3.tick_params(colors='white')
+    ax3.set_title("Intensità Lavoro vs Autofagia", color='white')
+    ax3.set_xlabel("Intensità del Lavoro (Stress N)", color='white')
+    ax3.set_ylabel("Livello di Autofagia (A)", color='white')
+    ax3.legend(facecolor='#111111', edgecolor='none', labelcolor='white')
+    ax3.grid(True, color='#222222')
+    st.pyplot(fig3)
