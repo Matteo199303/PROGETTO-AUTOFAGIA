@@ -107,7 +107,7 @@ def simula_proiezione_6mesi(K_opt, basale, reat, soglia, latenza, tossicita):
     tempo_burnout = giorni_al_burnout[0] / 30.0 if len(giorni_al_burnout) > 0 else np.inf
     return tempo_burnout, scorie_giornaliere
 
-# Ricerca del parametro K ottimale
+# Ricerca del parametro K ottimale sulla base delle condizioni fisiologiche dell'operatore
 K_values = np.linspace(0.1, 2.5, 80)
 performance_results = []
 for K in K_values:
@@ -295,24 +295,24 @@ with col_flow2:
         La riduzione del rumore e del rimuginio riduce la produzione di specie reattive dell'ossigeno (ROS) e di detriti metabolici.
     """)
 
-# --- NUOVA INTERFACCIA: SIMULATORE ONDE CEREBRALI E SOGLIA DI TOLLERANZA ---
+# --- INTERFACCIA: SIMULATORE ONDE CEREBRALI E PARAMETRO K CONNESSO ---
 st.markdown("---")
 st.subheader("⚡ Simulatore Dinamico: Onde Cerebrali e Rimodellamento dell'Autofagia")
-st.markdown("""
-Usa i controlli sottostanti per simulare l'impatto dei parametri interni (Infiammazione, Riserva Genica, Sonno) sullo spettro delle onde cerebrali dominanti.
-Il modello ricalcola l'impatto biochimico diretto sulla **Soglia di Tolleranza** e sulla dinamica di accumulo delle scorie.
+st.markdown(f"""
+Questo modulo simula l'impatto dello spettro delle onde cerebrali dominanti sulle risposte biochimiche cellulari dell'operatore.
+Il simulatore **è ora direttamente collegato alle condizioni fisiologiche correnti dell'operatore** utilizzando il moltiplicatore di stress ottimizzato calcolato: **K = {K_ottimo:.2f}**.
 """)
 
 # Selettore Onde Cerebrali Dominanti
 onda_selezionata = st.selectbox(
     "Seleziona lo Stato Elettroencefalografico (Onda Cerebrale Dominante):",
-    ["Beta (Analitica/Stress) [12-30 Hz]", 
-     "Gamma (Iper-focus/Rimuginio) [30-100 Hz]", 
-     "Alfa (Rilassamento/Flow) [8-12 Hz]", 
+    ["Beta (Analitica/Stress) [12-30 Hz]",
+     "Gamma (Iper-focus/Rimuginio) [30-100 Hz]",
+     "Alfa (Rilassamento/Flow) [8-12 Hz]",
      "Theta (Meditazione profonda/Creatività) [4-8 Hz]"]
 )
 
-# Logica di alterazione dei parametri in base all'onda cerebrale
+# Logica di alterazione dei parametri in base all'onda cerebrale dominandone l'omeostasi cellulare
 if "Beta" in onda_selezionata:
     mod_soglia = -1.0
     mod_latenza = 0.5
@@ -334,29 +334,29 @@ else:
     mod_tossicita = -0.03
     desc_onda = "Onde Theta. Massima rigenerazione biologica e attivazione dell'autofagia basale. Riduzione estrema dell'accumulo di scorie."
 
-# Ricalcolo dei parametri perturbati
+# Ricalcolo dei parametri perturbati basandosi sull'operatore corrente
 soglia_onda = max(1.5, soglia_dinamica + mod_soglia)
 latenza_onda = max(0.4, latenza_dinamica + mod_latenza)
 tossicita_onda = max(0.005, tossicita_dinamica + mod_tossicita)
 
 st.info(f"**Effetto Fisiologico dell'onda selezionata**: {desc_onda}")
 
-# Simulazione temporale specifica per lo stato d'onda cerebrale
+# Simulazione temporale specifica per lo stato d'onda cerebrale basata sul K ottimale dell'operatore
 perf_o, stress_o, auto_o, scorie_o = simula_flusso_hr(
     K_ottimo, basale, reat_dinamica, soglia_onda, latenza_onda, tossicita_onda
 )
 
-# Grafico Onde Cerebrali vs Autofagia
+# Grafico Onde Cerebrali vs Autofagia connesso a K ottimale
 fig_onda, ax_o = plt.subplots(figsize=(10, 4.5))
 fig_onda.patch.set_facecolor('#000000')
 ax_o.set_facecolor('#050505')
 
-ax_o.plot(t_sim, stress_o, '#e74c3c', label='Stress Neurone (N)', linewidth=2)
+ax_o.plot(t_sim, stress_o, '#e74c3c', label=f'Stress Ottimo dell\u2019Operatore (K={K_ottimo:.2f})', linewidth=2)
 ax_o.plot(t_sim, auto_o, '#2ecc71', label='Autofagia Attiva (A)', linewidth=2)
 ax_o.plot(t_sim, scorie_o, '#e67e22', linestyle='--', label='Accumulo di Scorie (S)', linewidth=2)
 ax_o.axhline(y=soglia_onda, color='#f1c40f', linestyle=':', label=f'Soglia Ricalcolata ({soglia_onda:.2f})')
 
-ax_o.set_title(f"Dinamica Omeostatica in Stato: {onda_selezionata}", color='white')
+ax_o.set_title(f"Dinamica Omeostatica (K={K_ottimo:.2f}) in Stato: {onda_selezionata}", color='white')
 ax_o.set_xlabel("Tempo (Fasi Attentive)", color='white')
 ax_o.set_ylabel("Intensità del Flusso", color='white')
 ax_o.tick_params(colors='white')
