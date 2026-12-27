@@ -50,7 +50,7 @@ reat_dinamica = 0.2 + (riserva_genica * 0.01) + (sforzo_attivo * 0.08)
 soglia_dinamica = 4.0 + (riserva_genica * 0.03) + (sforzo_attivo * 0.25)
 soglia_dinamica = max(2.0, soglia_dinamica - (infiammazione * 0.02))
 
-# La latenza si riduce sotto sforzo controllato (attivazione del sistema simpatico ed efficienza di conduzione)
+# La latenza si riduce sotto sforzo controllato
 latenza_dinamica = max(0.5, 1.0 + (infiammazione * 0.05) - (sforzo_attivo * 0.04))
 tossicita_dinamica = max(0.01, 0.15 - (dieta * 0.011) + (eta * 0.0005))
 
@@ -201,9 +201,6 @@ with col_dash2:
             <li>Latenza Biologica: <b>{latenza_dinamica:.2f} s</b></li>
             <li>Tasso Generazione Scorie: <b>{tossicita_dinamica:.3f}</b></li>
         </ul>
-        <p style='font-size:0.8em; color:#aaa; margin-top:10px;'>
-            I parametri diretti vengono ricalcolati istantaneamente combinando l'età e i biomarcatori dello stile di vita con le sollecitazioni indotte dallo Sforzo Fisico Attivo.
-        </p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -240,7 +237,7 @@ axs[0, 1].legend(labelcolor='white', facecolor='#111111')
 # 3. Relazione Intensità vs Autofagia
 avg_autophagy_per_K = []
 for K_val in K_values:
-    _, _, auto_curve, _ = simula_flux = simula_flusso_hr(K_val, basale, reat_dinamica, soglia_dinamica, latenza_dinamica, tossicita_dinamica)
+    _, _, auto_curve, _ = simula_flusso_hr(K_val, basale, reat_dinamica, soglia_dinamica, latenza_dinamica, tossicita_dinamica)
     avg_autophagy_per_K.append(np.mean(auto_curve))
 axs[1, 0].plot(K_values * 8, avg_autophagy_per_K, color='#1abc9c', linewidth=2.5, label='Flusso Autofagico Medio')
 axs[1, 0].scatter(K_ottimo * 8, np.mean(autofagia_opt), color='gold', s=120, zorder=5, label='K Ottimale')
@@ -264,11 +261,11 @@ axs[1, 1].legend(labelcolor='white', facecolor='#111111')
 plt.tight_layout()
 st.pyplot(fig)
 
-# --- NUOVA SEZIONE: NEUROBIOLOGIA E STATO DI FLOW ---
-st.markdown("--- RGB")
+# --- SEZIONE: NEUROBIOLOGIA E STATO DI FLOW ---
+st.markdown("---")
 st.header("🧠 Neurobiologia dello Stato di Flow e Impatto sui Parametri Cellulari")
 st.markdown("""
-Lo **Stato di Flow** (o *esperienza ottimale*) non rappresenta un'iperattivazione cerebrale indifferenziata, ma una straordinaria ed efficiente **riorganizzazione coordinata dell'attività neurale**. 
+Lo **Stato di Flow** rappresenta una straordinaria ed efficiente **riorganizzazione coordinata dell'attività neurale**.
 La risonanza magnetica funzionale (fMRI) e gli elettroencefalogrammi (EEG) svelano una firma biochimica ed elettrica precisa, che possiamo mappare direttamente sulle equazioni del nostro bio-simulatore cellulare:
 """)
 
@@ -277,34 +274,93 @@ col_flow1, col_flow2 = st.columns(2)
 with col_flow1:
     st.markdown("""
     ### 🔍 Meccanismi di Riorganizzazione Neurale
-    
-    *   **Ipofrontalità Transitoria:** 
-        Si registra una temporanea e selettiva disattivazione della **corteccia prefrontale (PFC)**. Questo spegne l'autocritica conscia, l'iper-analisi e la percezione del tempo. L'esecuzione diventa fulminea, istintiva ed esente da esitazioni bloccanti.
-    *   **Sincronia Inter-Rete (DMN, CEN, SN):** 
-        Nel flow si assiste alla soppressione del *Default Mode Network* (DMN, responsabile della distrazione e del pensiero autoreferenziale o ansioso) in favore di un'interfazione fluida tra il *Salience Network* (SN, che filtra e isola gli stimoli utili) e il *Central Executive Network* (CEN, deputato all'attenzione esecutiva concentrata).
-    *   **Transizione Spettrale delle Onde Cerebrali:** 
-        Le oscillazioni elettriche neuronali abbandonano il ritmo *Beta* (veglia analitica attiva/stress, 12-30 Hz) per sintonizzarsi sulle frequenze **Alfa** (8-12 Hz) e **Theta** (4-8 Hz), che riflettono un profondo stato di rilassamento vigile, elaborazione integrata delle informazioni e intuito creativo.
-    *   **La Cascata Neurochimica del Flow:**
-        Si assiste a un rilascio sinergico di:
-        1.  **Dopamina e Noradrenalina:** Amplificano la concentrazione e restringono l'attenzione (focus visivo e cognitivo).
-        2.  **Serotonina ed Endorfine:** Mitigano la percezione della fatica e dello sforzo muscolare, infondendo profonda gratificazione biologica e benessere.
+
+    *   **Ipofrontalità Transitoria:**
+        Si registra una temporanea e selettiva disattivazione della **corteccia prefrontale (PFC)**. Questo spegne l'autocritica conscia, l'iper-analisi e la percezione del tempo.
+    *   **Sincronia Inter-Rete (DMN, CEN, SN):**
+        Nel flow si assiste alla soppressione del *Default Mode Network* (DMN) in favore del *Central Executive Network* (CEN).
+    *   **Transizione Spettrale delle Onde Cerebrali:**
+        Le oscillazioni si sintonizzano sulle frequenze **Alfa** (8-12 Hz) e **Theta** (4-8 Hz), abbandonando il ritmo caotico **Beta** o **Gamma** correlato a ansia e rimuginio.
     """)
 
 with col_flow2:
     st.markdown("""
     ### 🔗 Nessi Logici e Variazioni Parametriche nel Simulatore
-    
-    All'interno del nostro modello cellulare, lo stabilizzarsi del **Flow** si traduce in variazioni dei parametri diretti:
-    
-    *   **Abbattimento drastico della Latenza Biologica ($\tau \to 0.5$ s):**
-        L'ipofrontalità transitoria e la transizione ad onde Alfa/Theta reducono i tempi morti di elaborazione cognitiva della cellula. La risposta neurotrasmettitrice non è ostacolata dall'autoconsapevolezza frenante, azzerando quasi la latenza simpatica cellulare di reazione.
-    
-    *   **Innalzamento Ormetico della Soglia Critica (+$1.5$ punti):**
-        Il rilascio massiccio di endorfine (analgesici endogeni) ed endocannabinoidi aumenta la tolleranza sistemica al carico di lavoro. La soglia oltre la quale i lisosomi e i meccanismi di reazione cellulare entrano in esaurimento viene spinta molto più in alto.
-    
-    *   **Stabilizzazione dell'Autofagia Basale ($A_{\text{basale}}$):**
-        La serotonina riduce lo stato infiammatorio sistemico di sottofondo indotto dallo stress preesistente, assicurando che la clearance cellulare basale continui a operare a livelli ottimali senza crollare precocemente.
-    
-    *   **Attenuazione del Tasso di Tossicità ($\alpha$):**
-        L'azione antiossidante della dopamina e la soppressione del DMN minimizzano l'inutile 'rumore termico' (scorie metaboliche originate dal rimuginio e dal sovraccarico attentivo disordinato), riducendo la generazione di detriti biochimici per unità di tempo.
+
+    *   **Abbattimento della Latenza Biologica ($\\tau \\to 0.5$ s):**
+        L'eliminazione dei filtri autocritici prefrontali riduce i tempi di elaborazione cellulare.
+    *   **Innalzamento della Soglia di Tolleranza:**
+        Endorfine e dopamina stabilizzano l'efficienza lisosomiale, alzando il tetto critico del burnout.
+    *   **Riduzione del Tasso di Tossicità ($\\alpha$):**
+        La riduzione del rumore e del rimuginio riduce la produzione di specie reattive dell'ossigeno (ROS) e di detriti metabolici.
     """)
+
+# --- NUOVA INTERFACCIA: SIMULATORE ONDE CEREBRALI E SOGLIA DI TOLLERANZA ---
+st.markdown("---")
+st.subheader("⚡ Simulatore Dinamico: Onde Cerebrali e Rimodellamento dell'Autofagia")
+st.markdown("""
+Usa i controlli sottostanti per simulare l'impatto dei parametri interni (Infiammazione, Riserva Genica, Sonno) sullo spettro delle onde cerebrali dominanti.
+Il modello ricalcola l'impatto biochimico diretto sulla **Soglia di Tolleranza** e sulla dinamica di accumulo delle scorie.
+""")
+
+# Selettore Onde Cerebrali Dominanti
+onda_selezionata = st.selectbox(
+    "Seleziona lo Stato Elettroencefalografico (Onda Cerebrale Dominante):",
+    ["Beta (Analitica/Stress) [12-30 Hz]", 
+     "Gamma (Iper-focus/Rimuginio) [30-100 Hz]", 
+     "Alfa (Rilassamento/Flow) [8-12 Hz]", 
+     "Theta (Meditazione profonda/Creatività) [4-8 Hz]"]
+)
+
+# Logica di alterazione dei parametri in base all'onda cerebrale
+if "Beta" in onda_selezionata:
+    mod_soglia = -1.0
+    mod_latenza = 0.5
+    mod_tossicita = 0.04
+    desc_onda = "L'attivazione Beta cronica è associata a cortisolo elevato. Riduce la tolleranza lisosomiale e aumenta l'accumulo tossico."
+elif "Gamma" in onda_selezionata:
+    mod_soglia = -1.8
+    mod_latenza = 0.9
+    mod_tossicita = 0.08
+    desc_onda = "Lo stato Gamma disordinato indica rimuginio cognitivo estremo. Accelera drasticamente l'accumulo di scorie cellulari per stress ossidativo."
+elif "Alfa" in onda_selezionata:
+    mod_soglia = 1.2
+    mod_latenza = -0.4
+    mod_tossicita = -0.02
+    desc_onda = "Stato di Flow. Le onde Alfa sincronizzano gli emisferi, aumentano la soglia di tolleranza cellulare e minimizzano i ROS."
+else:
+    mod_soglia = 2.0
+    mod_latenza = -0.6
+    mod_tossicita = -0.03
+    desc_onda = "Onde Theta. Massima rigenerazione biologica e attivazione dell'autofagia basale. Riduzione estrema dell'accumulo di scorie."
+
+# Ricalcolo dei parametri perturbati
+soglia_onda = max(1.5, soglia_dinamica + mod_soglia)
+latenza_onda = max(0.4, latenza_dinamica + mod_latenza)
+tossicita_onda = max(0.005, tossicita_dinamica + mod_tossicita)
+
+st.info(f"**Effetto Fisiologico dell'onda selezionata**: {desc_onda}")
+
+# Simulazione temporale specifica per lo stato d'onda cerebrale
+perf_o, stress_o, auto_o, scorie_o = simula_flusso_hr(
+    K_ottimo, basale, reat_dinamica, soglia_onda, latenza_onda, tossicita_onda
+)
+
+# Grafico Onde Cerebrali vs Autofagia
+fig_onda, ax_o = plt.subplots(figsize=(10, 4.5))
+fig_onda.patch.set_facecolor('#000000')
+ax_o.set_facecolor('#050505')
+
+ax_o.plot(t_sim, stress_o, '#e74c3c', label='Stress Neurone (N)', linewidth=2)
+ax_o.plot(t_sim, auto_o, '#2ecc71', label='Autofagia Attiva (A)', linewidth=2)
+ax_o.plot(t_sim, scorie_o, '#e67e22', linestyle='--', label='Accumulo di Scorie (S)', linewidth=2)
+ax_o.axhline(y=soglia_onda, color='#f1c40f', linestyle=':', label=f'Soglia Ricalcolata ({soglia_onda:.2f})')
+
+ax_o.set_title(f"Dinamica Omeostatica in Stato: {onda_selezionata}", color='white')
+ax_o.set_xlabel("Tempo (Fasi Attentive)", color='white')
+ax_o.set_ylabel("Intensità del Flusso", color='white')
+ax_o.tick_params(colors='white')
+ax_o.grid(True, color='#222222', linestyle=':')
+ax_o.legend(labelcolor='white', facecolor='#111111')
+
+st.pyplot(fig_onda)
