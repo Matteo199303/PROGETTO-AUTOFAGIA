@@ -149,22 +149,18 @@ with col_g2:
     st.pyplot(fig2)
 
 with col_g3:
-    # Nuova analisi: Relazione Intensità Lavoro (Stress) vs Livello Autofagia
     fig3, ax3 = plt.subplots(figsize=(5, 4))
     fig3.patch.set_facecolor('#000000')
     ax3.set_facecolor('#111111')
-    # Estraiamo i flussi medi di autofagia per diversi valori di K (carico di lavoro)
     avg_autophagy_per_K = []
     for K in K_values:
         _, _, auto_curve, _ = simula_performance_hr(K)
         avg_autophagy_per_K.append(np.mean(auto_curve))
 
     ax3.plot(K_values * 8, avg_autophagy_per_K, color='#1abc9c', linewidth=2.5, label='Flusso Medio')
-    # Evidenziazione del punto ottimale
     opt_stress_level = K_ottimo * 8
     opt_autophagy_level = np.mean(autofagia_opt)
     ax3.scatter(opt_stress_level, opt_autophagy_level, color='gold', s=100, zorder=5, label='Punto di K Ottimo')
-
     ax3.tick_params(colors='white')
     ax3.set_title("Intensità Lavoro vs Autofagia", color='white')
     ax3.set_xlabel("Intensità del Lavoro (Stress N)", color='white')
@@ -172,3 +168,26 @@ with col_g3:
     ax3.legend(facecolor='#111111', edgecolor='none', labelcolor='white')
     ax3.grid(True, color='#222222')
     st.pyplot(fig3)
+
+# --- GUIDA AI GRAFICI E PARAMETRI UTENTE ---
+st.markdown("--- ")
+st.header("📖 Guida all'interpretazione dei Grafici e dei Parametri")
+
+col_desc1, col_desc2 = st.columns(2)
+
+with col_desc1:
+    st.subheader("📉 Come Funzionano i Grafici")
+    st.markdown("""
+    1. **Ottimizzazione Produttività (Grafico 1):** Mostra la curva di efficienza cognitiva globale del dipendente. Rappresenta la performance integrata in relazione al carico di lavoro applicato ($K$). La linea verticale gialla indica il **punto ottimale di massima produttività sostenibile** prima che l'individuo collassi nel burnout.
+    2. **Dinamica Fisiologica nel Tempo (Grafico 2):** Rappresenta i flussi dinamici simulati per il $K$ ottimale. Mostra come cresce lo stress (curva rossa), come risponde l'autofagia biologica (curva verde) e l'andamento dell'accumulo di detriti/tossine cellulari (linea marrone tratteggiata).
+    3. **Intensità Lavoro vs Autofagia (Grafico 3):** Evidenzia l'andamento del flusso autofagico medio in funzione del carico di lavoro applicato. Dimostra graficamente la transizione tra l'attivazione utile dell'autofagia e la sua successiva saturazione e crollo.
+    """)
+
+with col_desc2:
+    st.subheader("🏃‍♂️ Impatto dei Parametri Umani")
+    st.markdown("""
+    * **Età Anagrafica ed Infiammazione:** Incrementano la vulnerabilità cellulare e il tasso di tossicità delle scorie, oltre ad aumentare il tempo di reazione della cellula (latenza). Nei grafici, un'alta infiammazione sposta la curva dell'autofagia (verde) verso destra, causando un precoce accumulo di scorie nel secondo grafico.
+    * **Ore di Sonno:** Regolano direttamente l'**Autofagia Basale**. Un sonno ridotto abbassa il punto di partenza della curva verde (Grafico 2), rendendo la rimozione delle tossine molto meno efficiente e accelerando il burnout.
+    * **Sport ed Attività Fisica:** Incrementano la reattività cellulare e innalzano la **Soglia Critica** di tolleranza. Sul primo grafico, lo sport sposta il punto di ottimo ($K$ ottimale) verso destra, indicando una maggiore resilienza biologica a carichi di lavoro importanti.
+    * **Qualità della Dieta:** Riduce la produzione basale di radicali liberi e tossine. Una dieta povera aumenta la pendenza della linea marrone (scorie) nel secondo grafico, portando a un rapido danno tissutale anche per bassi livelli di stress.
+    """)
