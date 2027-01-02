@@ -7,8 +7,15 @@ import matplotlib.lines as mlines
 st.set_page_config(page_title="Autofagia & Onde Cerebrali Dashboard", layout="wide")
 
 st.title("🧬 Simulatore Interattivo: Autofagia, Prestazione e Onde Cerebrali")
+
+# Descrizione iniziale dell'autofagia in risalto
+st.info("""
+**Che cos'è l'Autofagia?**  
+L'autofagia (dal greco *"mangiare se stessi"*) è il meccanismo biologico fondamentale con cui le cellule degradano, riciclano e rinnovano i propri componenti danneggiati o obsoleti (come organelli e proteine accumulate). Questo processo di "pulizia cellulare" è cruciale per la sopravvivenza, la produzione di energia e il mantenimento della salute dei tessuti, in particolare nel cervello.
+""")
+
 st.markdown("""
-Questa applicazione web interattiva unisce i modelli di simulazione biologica e neurologica sviluppati nel notebook.
+Questa applicazione web interattiva unisce i modelli di simulazione biologica e neurologica sviluppati nel notebook.  
 Usa il menu a sinistra per navigare tra le simulazioni e modificare i parametri in tempo reale.
 """)
 
@@ -19,19 +26,19 @@ if page == "1. Autofagia & Fattore K de Prestazione":
     st.header("🔬 Modello di Simulazione dell'Autofagia e del Fattore K")
     st.markdown("""
     Esplora come l'attività autofagica e il fattore di prestazione cellulare ($K$) variano in funzione dello Stress Cellulare e della Disponibilità di Nutrienti.
-    
+
     ### 📌 Parametri che determinano l'Autofagia:
-    
+
     1. **Disponibilità di Nutrienti (Stato Energetico):**
        * **Carenza di nutrienti:** La scarsità di aminoacidi o glucosio disattiva il complesso **mTORC1** (un inibitore dell'autofagia) e attiva la chinasi **AMPK** (un promotore), avviando il processo di riciclo cellulare.
-       
+
     2. **Stress Cellulare:**
        * **Stress Ossidativo (ROS) e del Reticolo Endoplasmatico (ER):** L'accumulo di radicali liberi o proteine mal ripiegate stimola l'autofagia per eliminare i componenti danneggiati.
        * **Ipossia:** La mancanza di ossigeno promuove l'autofagia come via di sopravvivenza energetica.
-       
+
     3. **Fattori di Crescita e Segnali Ormonali:**
        * Ormoni come l'**insulina** (associati allo stato sazio) bloccano l'autofagia, mentre ormoni come il **glucagone** (associati al digiuno) la stimolano.
-       
+
     4. **Infezioni e Patogeni (Xenofagia):**
        * La rilevazione di virus o batteri intracellulari attiva l'autofagia selettiva per catturare e distruggere gli agenti infettivi.
     """)
