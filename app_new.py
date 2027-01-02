@@ -10,19 +10,19 @@ st.title("🧬 Simulatore Interattivo: Autofagia, Prestazione e Onde Cerebrali")
 
 # Descrizione iniziale dell'autofagia in risalto
 st.info("""
-**Che cos'è l'Autofagia?**  
+**Che cos'è l'Autofagia?**
 L'autofagia (dal greco *"mangiare se stessi"*) è il meccanismo biologico fondamentale con cui le cellule degradano, riciclano e rinnovano i propri componenti danneggiati o obsoleti (come organelli e proteine accumulate). Questo processo di "pulizia cellulare" è cruciale per la sopravvivenza, la produzione di energia e il mantenimento della salute dei tessuti, in particolare nel cervello.
 """)
 
 st.markdown("""
-Questa applicazione web interattiva unisce i modelli di simulazione biologica e neurologica sviluppati nel notebook.  
+Questa applicazione web interattiva unisce i modelli di simulazione biologica e neurologica sviluppati nel notebook.
 Usa il menu a sinistra per navigare tra le simulazioni e modificare i parametri in tempo reale.
 """)
 
 # Sidebar di navigazione
-page = st.sidebar.radio("Seleziona Simulazione", ["1. Autofagia & Fattore K de Prestazione", "2. Onde Cerebrali & Flusso Autofagico"])
+page = st.sidebar.radio("Seleziona Simulazione", ["1. Autofagia & Fattore K di Flow", "2. Onde Cerebrali & Flusso Autofagico"])
 
-if page == "1. Autofagia & Fattore K de Prestazione":
+if page == "1. Autofagia & Fattore K di Flow":
     st.header("🔬 Modello di Simulazione dell'Autofagia e del Fattore K")
     st.markdown("""
     Esplora come l'attività autofagica e il fattore di prestazione cellulare ($K$) variano in funzione dello Stress Cellulare e della Disponibilità di Nutrienti.
