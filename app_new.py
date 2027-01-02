@@ -8,10 +8,15 @@ st.set_page_config(page_title="Autofagia & Onde Cerebrali Dashboard", layout="wi
 
 st.title("🧬 Simulatore Interattivo: Autofagia, Prestazione e Onde Cerebrali")
 
-# Descrizione iniziale dell'autofagia in risalto
+# Descrizione iniziale dell'autofagia e del fattore K in risalto
 st.info("""
 **Che cos'è l'Autofagia?**
 L'autofagia (dal greco *"mangiare se stessi"*) è il meccanismo biologico fondamentale con cui le cellule degradano, riciclano e rinnovano i propri componenti danneggiati o obsoleti (come organelli e proteine accumulate). Questo processo di "pulizia cellulare" è cruciale per la sopravvivenza, la produzione di energia e il mantenimento della salute dei tessuti, in particolare nel cervello.
+""")
+
+st.success("""
+**Che cos'è il Fattore K?**
+Il **Fattore K** è definito come il **parametro di Flow dell'autofagia**, il quale determina il massimo potenziale prestazionale e cognitivo di un individuo. Rappresenta l'efficienza della clearance cellulare in rapporto allo stress subito: quando l'autofagia è ottimale (intorno al 70%), il Fattore K massimizza la salute e la prestazione cellulare, agendo come un vero e proprio indicatore dello stato di flusso biologico.
 """)
 
 st.markdown("""
@@ -25,7 +30,7 @@ page = st.sidebar.radio("Seleziona Simulazione", ["1. Autofagia & Fattore K di F
 if page == "1. Autofagia & Fattore K di Flow":
     st.header("🔬 Modello di Simulazione dell'Autofagia e del Fattore K")
     st.markdown("""
-    Esplora come l'attività autofagica e il fattore di prestazione cellulare ($K$) variano in funzione dello Stress Cellulare e della Disponibilità di Nutrienti.
+    Esplora come l'attività autofagica e il fattore di flow cellulare ($K$) variano in funzione dello Stress Cellulare e della Disponibilità di Nutrienti.
 
     ### 📌 Parametri che determinano l'Autofagia:
 
